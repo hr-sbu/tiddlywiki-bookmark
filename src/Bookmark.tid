@@ -1,0 +1,4 @@
+color: #ea4515
+title: Bookmark
+
+<<list-links filter:"[all[current]tagging[]sort[]]">>

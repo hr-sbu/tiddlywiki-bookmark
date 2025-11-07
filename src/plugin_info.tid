@@ -1,0 +1,10 @@
+title: $:/plugins/hr-sbu/bookmarks
+name: Bookmarks
+dependents: []
+plugin-type: plugin
+type: application/json
+version: 1.0.5
+description: Adds a bookmark button to tiddlers.
+list: readme examples settings license
+
+{"tiddlers": {}}

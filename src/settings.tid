@@ -1,0 +1,5 @@
+title: $:/plugins/hr-sbu/bookmarks/settings
+
+You can rename the tag that is used for bookmarks here: <$edit-text tiddler="$:/plugins/hr-sbu/bookmarks/tagname" tag="input"/>
+
+This only applies to new bookmarks, you may want to rename the existing tag first: <$transclude $variable="tag" tag={{$:/plugins/hr-sbu/bookmarks/tagname}}/>

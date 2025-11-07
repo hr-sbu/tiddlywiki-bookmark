@@ -1,0 +1,4 @@
+title: $:/plugins/hr-sbu/bookmarks/icon
+tags: $:/tags/Image
+
+<svg class="tc-image-button" width="22pt" height="22pt" version="1.1" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><path d="m79.775 3.6057e-6h-55.212c-8.6761 0-15.775 7.2-15.775 16v24h23.662v88l31.549-24 31.549 24v-112c0-8.8-7.0986-16-15.775-16zm-47.324 32h-15.775v-16c0-4.8 3.1549-8 7.8874-8h7.8874z" stroke-width="7.9435"/></svg>

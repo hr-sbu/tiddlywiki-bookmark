@@ -1,0 +1,53 @@
+title: $:/plugins/hr-sbu/bookmarks/toolbar_buttons
+caption: {{$:/plugins/hr-sbu/bookmarks/icon}} Bookmark Tiddler
+description: Toggle the {{$:/plugins/hr-sbu/bookmarks/tagname}} label for this tiddler
+tags: $:/tags/ViewToolbar $:/tags/EditToolbar
+
+\whitespace trim
+\define action_remove_save()
+<$action-sendmessage $message="tm-remove-tag" $param={{$:/plugins/hr-sbu/bookmarks/tagname}}/>
+<$action-sendmessage $message="tm-save-wiki"/>
+\end
+\define action_add_save()
+<$action-sendmessage $message="tm-add-tag" $param={{$:/plugins/hr-sbu/bookmarks/tagname}}/>
+<$action-sendmessage $message="tm-save-wiki"/>
+\end
+\define action_remove()
+<$action-sendmessage $message="tm-remove-tag" $param={{$:/plugins/hr-sbu/bookmarks/tagname}}/>
+\end
+\define action_add()
+<$action-sendmessage $message="tm-add-tag" $param={{$:/plugins/hr-sbu/bookmarks/tagname}}/>
+\end
+
+<$fieldmangler>
+<$list filter="[is[current]tag{$:/plugins/hr-sbu/bookmarks/tagname}]">
+<$button class=<<tv-config-toolbar-class>>>
+<$list filter="[is[current]has[draft.of]]">
+<<action_remove>>
+</$list>
+<$list filter="[is[current]!has[draft.of]]">
+<<action_remove_save>>
+</$list>
+<span class="bookmarked_tiddler">
+{{$:/plugins/hr-sbu/bookmarks/icon}}
+</span>
+</$button>
+</$list>
+<$list filter="[is[current]!tag{$:/plugins/hr-sbu/bookmarks/tagname}]">
+<$button class=<<tv-config-toolbar-class>>>
+<$list filter="[is[current]has[draft.of]]">
+<<action_add>>
+</$list>
+<$list filter="[is[current]!has[draft.of]]">
+<<action_add_save>>
+</$list>
+{{$:/plugins/hr-sbu/bookmarks/icon}}
+<%if [<tv-config-toolbar-text>match[yes]] %>
+<span class="tc-btn-text">
+<$text text="bookmark tiddler"/>
+</span>
+<%endif%>
+</$button>
+</$list>
+
+</$fieldmangler>

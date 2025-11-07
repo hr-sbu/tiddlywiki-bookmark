@@ -1,0 +1,17 @@
+title: $:/plugins/hr-sbu/bookmarks/readme
+
+This package adds a bookmark button to your toolbar.
+
+Pressing the button toggles the following tag on the respective tiddler:
+
+<$edit-text tiddler="$:/plugins/hr-sbu/bookmarks/tagname" tag="input"/> ⇒ <$transclude $variable="tag" tag={{$:/plugins/hr-sbu/bookmarks/tagname}}/>
+
+Edit the toolbars in [[Control Panel|$:/ControlPanel]] / Appearance / Toolbars and position the icon accordingly (for both the Edit and View toolbars).
+If you added the menu item, go to [[Menu Bar Config|$:/plugins/tiddlywiki/menubar/config]]
+
+To auto-open bookmarked tiddlers, you could e.g. add the following to your [[Default Tiddlers|$:/DefaultTiddlers]]:
+
+```
+[tag{$:/plugins/hr-sbu/bookmarks/tagname}]
+```
+

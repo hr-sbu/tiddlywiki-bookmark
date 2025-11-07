@@ -1,0 +1,7 @@
+title: $:/plugins/hr-sbu/bookmarks/styles
+tags: $:/tags/Stylesheet
+type: text/css
+
+span.bookmarked_tiddler, span.bookmarked_tiddler svg {
+  fill: #F08000 !important;
+}

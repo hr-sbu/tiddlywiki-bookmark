@@ -1,0 +1,56 @@
+title: $:/plugins/hr-sbu/bookmarks/examples
+
+! A tiddler showing all bookmarked items
+
+`bookmark_all.tid`:
+
+```
+title: List all Bookmarks
+type: application/x-tiddler
+
+<$list filter="[tag{$:/plugins/hr-sbu/bookmarks/tagname}limit[1]]">
+@@color:red;
+<h1>Bookmarks</h1>
+@@
+</$list>
+
+<<list-links "[tag{$:/plugins/hr-sbu/bookmarks/tagname}sort[]]">>
+```
+
+
+! Open the All-Bookmark-Tiddler on startup, if there are bookmarks
+
+add this filter to your Default tiddlers:
+(`Bookmarks` is the tiddler to open if there are bookmarks)
+
+```
+[tag{$:/plugins/hr-sbu/bookmarks/tagname}limit[1]then[Bookmarks]]
+```
+
+
+! Use as Menu item
+
+The following two tiddlers allow adding the bookmarks as menu item for wikis using the Menu Bar plugin.
+Add `List all Bookmarks` above, too.
+
+
+`bookmark_menu.tid`:
+
+(if you have adjusted above tiddler's name, change it in the last line here, too)
+
+```
+title: Bookmark Btn Menu Item
+caption: Bookmarks
+description: Shows 10 bookmarks, and a link to all bookmarks
+is-dropdown: yes
+tags: $:/tags/MenuBar
+type: application/x-tiddler
+
+<$list filter="[tag{$:/plugins/hr-sbu/bookmarks/tagname}sort[]limit[10]]">
+<$link to=<<currentTiddler>>/>
+</$list>
+
+<hr/>
+
+[[all...|List all Bookmarks]]
+```
